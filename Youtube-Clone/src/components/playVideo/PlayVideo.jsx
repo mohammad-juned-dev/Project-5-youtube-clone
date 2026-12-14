@@ -6,10 +6,11 @@ import share from "../../assets/share.png";
 import save from "../../assets/save.png";
 import jack from "../../assets/jack.png";
 import user_profile from "../../assets/user_profile.jpg";
-import { API_KEY } from "../../../data2.js";
 import moment from "moment";
 import { value_converter } from "../../data.js";
 import { useParams } from "react-router-dom";
+
+const API_KEY = import.meta.env.VITE_API_KEY;
 
 const PlayVideo = () => {
   const {videoId} = useParams()

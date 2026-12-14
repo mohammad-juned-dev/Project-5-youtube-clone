@@ -39,13 +39,13 @@ A YouTube-style video browsing app built with React. It loads popular videos by 
 
 3. Create an API key in Google Cloud Console. Enable **YouTube Data API v3** for the Google Cloud project, then create an API key.
 
-4. In the `Youtube-Clone` folder (the same folder as `package.json`), create a file named **`data2.js`**. Add your own key in this format:
+4. In the `Youtube-Clone` folder (the same folder as `package.json`), create or edit **`.env`** and add your key in this format:
 
    ```js
-   export const API_KEY = "YOUR_YOUTUBE_API_KEY";
+   VITE_API_KEY=YOUR_YOUTUBE_API_KEY
    ```
 
-   Replace `YOUR_YOUTUBE_API_KEY` with your key. This file is listed in `.gitignore`, so it stays local and is not included in Git commits. Do not remove the export or rename `API_KEY`; the app imports it in the feed, video player, and recommendations.
+   Replace `YOUR_YOUTUBE_API_KEY` with your key. Vite exposes variables prefixed with `VITE_` to the browser app. `.env` is listed in `.gitignore`, so it stays local and is not included in Git commits. Restart the development server after changing it.
 
 5. Start the development server:
 
@@ -69,6 +69,6 @@ This app calls YouTube Data API v3 directly from the browser, so the key can be 
 
 ## Troubleshooting
 
-- **The app reports that `data2.js` cannot be found:** create `Youtube-Clone/data2.js` as described above.
+- **The API key is missing:** check that `Youtube-Clone/.env` defines `VITE_API_KEY`, then restart the development server.
 - **The API returns an authorization or quota error:** check that YouTube Data API v3 is enabled, the key is valid, and its restrictions allow requests from your app.
 - **The video player is blank:** check that the selected YouTube video allows embedding.
